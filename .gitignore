@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.ruff_cache/
+*.aux
+*.log
+*.out
+*.synctex.gz
+*.toc
+*.hex
+candidate.json

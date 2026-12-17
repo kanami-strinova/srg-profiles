@@ -1,0 +1,485 @@
+\documentclass[11pt]{article}
+\usepackage[T1]{fontenc}
+
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=26mm,headheight=14pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,graphicx,xcolor,fancyhdr}
+\definecolor{ink}{HTML}{16364D}
+\definecolor{teal}{HTML}{00695D}
+\usepackage[colorlinks,linkcolor=teal,citecolor=teal,urlcolor=teal,pdftitle={Induced subgraph profiles of strongly regular graphs},pdfauthor={Research draft}]{hyperref}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{ink}Induced subgraph profiles}
+\fancyhead[R]{\small\sffamily\color{ink}Strongly regular graphs}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{thm}{Theorem}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{prop}[thm]{Proposition}
+\newcommand{\C}{\mathcal C}
+\newcommand{\G}{\mathcal G}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\E}{\mathbb E}
+\newcommand{\F}{\mathbb F}
+\newcommand{\A}{\mathcal A}
+\newcommand{\aut}{\operatorname{aut}}
+\newcommand{\per}{\operatorname{per}}
+\newcommand{\tr}{\operatorname{tr}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\vtx}[1]{|V(#1)|}
+\newcommand{\ed}[1]{|E(#1)|}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\srg}{\operatorname{SRG}}
+\setlength{\parindent}{1.3em}
+\setlength{\parskip}{2pt}
+\emergencystretch=1.5em
+\allowdisplaybreaks[1]
+\raggedbottom
+\begin{document}
+\thispagestyle{plain}
+\noindent{\color{teal}\sffamily\small RESEARCH DRAFT \hfill 17 DECEMBER 2026}\par
+\vspace{8pt}
+\noindent{\LARGE\bfseries\color{ink}Induced subgraph profiles\\[3pt]of strongly regular graphs}\par
+\vspace{5pt}
+\noindent{\large Realization, dimension and algebraic independence}\par
+\vspace{8pt}
+\hrule
+\begin{abstract}
+Fix all induced subgraph counts through order $k-1$ and the strongly regular parameters. We prove that the largest possible affine dimension of the order-$k$ profile is the number of connected unlabelled $k$-vertex graphs of minimum degree at least three. Every integral direction allowed by the linear constraints occurs up to an explicit multiplier. The proof isolates prescribed patterns in an affine design construction. A triangular interpolation argument gives the exact dimension with any shorter initial profile fixed and proves algebraic independence across host orders. We also obtain a Poisson limit for random choices in the construction and identify the first correction from repeated fibres at order six. One switch places the first difference of three hook immanant sequences and of a Gaussian process learning curve at prescribed orders. The general results require no enumeration.
+\end{abstract}
+
+\section{Which counts can vary?}
+All graphs are finite and simple. Write $\G_j$ for the unlabelled graphs on $j$ vertices and $\C_j$ for the connected members of minimum degree at least three. Let $N_F(G)$ count vertex subsets inducing $F$ and let $D_j(G)=(N_F(G))_{F\in\G_j}$. We use $D_0=(1)$. An $\srg(n,d,\lambda,\mu)$ is a $d$-regular graph of order $n$ with $\lambda$ common neighbours for adjacent vertices and $\mu$ for distinct nonadjacent vertices.
+
+Given two such graphs of the same parameters, let $\Delta$ mean first minus second. We ask which $\Delta D_k$ can occur when $\Delta D_{k-1}=0$. The question concerns actual pairs. For instance, no new freedom is contributed by the disjoint union of two four-cliques at order eight, even though its minimum degree is three.
+
+For $B\in\G_k$ define a signed coordinate on $\Q^{\G_k}$ by
+\begin{equation}\label{eq:char}
+ c_B(v)=\sum_{F\in\G_k}v_F
+ \sum_{B'\simeq B}(-1)^{|E(B')\cap E(F)|}.
+\end{equation}
+Choose one labelling of $F$ on $[k]$. The inner sum uses each distinct labelled copy on $[k]$ once. Put
+\begin{equation}\label{eq:parameters}
+ P(q)=\left(q^2,\frac{q^2-q}{2},\frac{q^2-2q}{4},\frac{q^2-2q}{4}\right),
+ \qquad q=2^m\ge4 .
+\end{equation}
+
+\begin{thm}[Realization]\label{th:real}
+Let $k\ge4$, $n\ge k$. The rational span of $\Delta D_k$ for the pairs above, allowing the common parameters to vary, is
+\[
+ V_k=\{v:c_B(v)=0\text{ for } B\notin\C_k\},\qquad
+ \dim V_k=|\C_k|.
+\]
+For each integral $v\in V_k$ and every sufficiently large power of two $q$, there is such a pair with parameters $P(q)$ and $\Delta D_k=2q^k v$. At each sufficiently large $q$ a single base graph and a single common $D_{k-1}$ suffice to attain full dimension.
+\end{thm}
+
+\begin{thm}[Shorter initial profiles]\label{th:dim}
+Fix $0\le r<k$. Among graphs with parameters $P(q)$ and one fixed attainable value of $D_r$, maximize the affine dimension of $D_k$ over the choice of that value. For all sufficiently large $q$ in \eqref{eq:parameters}, the maximum is the number of nonempty unlabelled graphs on at most $k$ vertices, of minimum degree at least three, each of whose components has more than $r$ vertices. This number is an upper bound at any fixed strongly regular parameters with $n\ge k$.
+\end{thm}
+
+At $k=8$ the maximum for $r=7$ is $2589$. For $r=3$ it is $2763$, which includes one product of lower-order counts. There is no assertion that every attainable initial profile gives the maximum.
+
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+Order $k$&4&5&6&7&8\\\midrule
+All types with minimum degree at least three&1&3&19&150&2590\\
+$\dim V_k$&1&3&19&150&2589\\\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Context.}
+Low-degree elimination is established in work on strongly regular subgraph counts, including Kov\'{a}\v{c}ikov\'{a} \cite{kov} and Liao et al.\ \cite[Sec.~4.5]{liao}. Eriksson \cite[Prop.~4.1, Remark~4.2]{erik} states the linear upper bound using all minimum-degree-three types and realizes dimensions one and three at orders four and five. Theorem~\ref{th:real} addresses the dimension question in that preprint's Open Problem~7.1. Section~\ref{sec:hooks} treats its simultaneous separation question. We make no claim here about every part of that problem.
+
+The construction belongs to the affine design family of Wallis and Fon-Der-Flaass \cite{wallis,fon}. Random choices in related designs were used by Cameron and Stark \cite{cs}. Dbouk et al.\ \cite[Sec.~10, Eq.~(10.1)]{db} use the same binary adjacency rule with specially chosen data for pebble-game lower bounds. Long initial agreement by itself is a weaker goal. We prescribe the first change in a global count by controlling minimal binary dependencies at individual fibres. The parity projection below is related in spirit to parity tests for homomorphisms \cite{rob}. For unrestricted hosts, independence of graph counts has a classical theory \cite{els}. The issue here is independence on one family with severe regularity constraints.
+
+\section{Signed counts and the necessary equations}\label{sec:upper}
+Set $W=J-2A$, where $A$ is the adjacency matrix and $J$ is all ones. In particular $W_{ii}=1$. For a pattern $H$ put
+\[
+ T_H(G)=\sum_{f:V(H)\to V(G)}\prod_{ij\in E(H)} W_{f(i)f(j)}
+\]
+and write $I_H$ for the sum restricted to injections. Write $\aut H=|\operatorname{Aut}(H)|$. Grouping bijections to a fixed $k$-subset by the image of $B$ gives
+\begin{equation}\label{eq:I}
+ I_B(G)=(\aut B)c_B(D_k(G)).
+\end{equation}
+The transform in \eqref{eq:char} is invertible. Spread each $v_F$ uniformly over its labelled copies. The Walsh transform on the Boolean cube of edges commutes with relabelling and is invertible on invariant functions. Summing its outputs over each orbit gives precisely $c_B(v)$.
+
+The equality partition of a map in $T_H$ specifies a quotient pattern. Delete loops and reduce parallel edges modulo two, since $W_{ii}=W_{ij}^2=1$. Each partition contributes the injective sum of its quotient. The discrete partition contributes $I_H$. This gives a triangular linear equivalence through any given order. Also, for $j\le k\le n$,
+\[
+ \binom{n-j}{k-j}N_F(G)=\sum_{D\in\G_k} N_F(D) N_D(G),\qquad F\in\G_j.
+\]
+Consequently at fixed $n$ the entries of $D_k$ and the $T_H$ through order $k$ span the same space of functions, including constants. If $\Delta D_{k-1}=0$, then $\Delta T_B=\Delta I_B$ at order $k$.
+
+Signed sums multiply over disjoint unions. A disconnected $B$ thus gives $\Delta T_B=0$ under the same hypothesis. Summing out a vertex of degree zero, one or two produces $n$, $n-2d$ or an entry of $W^2$, respectively. The identity
+\[
+ A^2=(d-\mu)I+(\lambda-\mu)A+\mu J
+\]
+puts $W^2$ in the span of $I,J,W$ with coefficients fixed by the parameters. An identity entry forces equality of the two neighbours' images. A $W$ entry toggles their edge. Each resulting sum has smaller order. This proves necessity in Theorem~\ref{th:real}. One may equivalently use ordinary non-induced injective counts for the vanishing tests. Expanding $W=J-2A$ deletes edges with nonzero diagonal coefficient, and the excluded types are closed under edge deletion.
+
+\section{Controlling the change with one sign}\label{sec:design}
+Take a set $X$ of $q$ fibre indices. Independently for each $x\in X$ choose a bijection $\pi_x:X\to\F_2^m$ with $\pi_x(x)=0$. Let $\sigma_{xy}=\sigma_{yx}\in\{1,-1\}$ with $\sigma_{xx}=1$. On $X\times\F_2^m$ set
+\begin{equation}\label{eq:W}
+ W_{(x,u),(y,v)}=\sigma_{xy}(-1)^{u\cdot\pi_x(y)+v\cdot\pi_y(x)},\qquad A=(J-W)/2 .
+\end{equation}
+Summation over $v$ leaves only $y=x$ in a row sum, giving $W\ind=q\ind$. For two rows from distinct fibres, summing products over each column fibre gives zero by injectivity of the column fibre's bijection. For two rows from fibre $x$, the inner product is $q\sum_y(-1)^{(u+u')\cdot\pi_x(y)}$. Thus
+\[
+ W^2=q^2 I,\qquad
+ A^2=\tfrac14(q^2 I+(q^2-2q)J).
+\]
+This proves \eqref{eq:parameters}, including the degree by the row sum. The positive common-neighbour parameters for both the graph and its complement give primitivity.
+
+For a map $f:V(H)\to X$ call it admissible if
+\begin{equation}\label{eq:local}
+ \sum_{j\sim_H i}\pi_{f(i)}(f(j))=0\qquad(i\in V(H)).
+\end{equation}
+Summing over each internal coordinate independently in $T_H$ gives
+\begin{equation}\label{eq:sum}
+ T_H=q^{\vtx H}\sum_{f\ {\rm admissible}}\ \prod_{ij\in E(H)}\sigma_{f(i)f(j)} .
+\end{equation}
+Form $U_f$ on the used fibres by deleting loops, reducing multiplicities modulo two and discarding isolates. Adding \eqref{eq:local} over each preimage shows that every component $U$ of $U_f$ is a \emph{support}, meaning a connected graph with an edge on fibres satisfying
+\begin{equation}\label{eq:zero}
+ \sum_{y\sim_U x}\pi_x(y)=0\qquad(x\in V(U)).
+\end{equation}
+Every support has minimum degree at least three since the labels off the diagonal are nonzero and distinct. The sign in \eqref{eq:sum} is the product over $U_f$. The projected condition is necessary. For maps injective on fibres the original equations are exactly the support equations on nonisolated vertices. Repeated fibres require separate care.
+
+
+\begin{lem}[Isolation]\label{lem:iso}
+Fix $K\ge4$. Partition $X$ into singletons and blocks carrying prescribed graphs from $\bigcup_{j\le K}\C_j$, one per block on its full vertex set. There are bijections for which these are exactly the supports on at most $K$ fibres whenever
+\[
+ q\ge64K H_K,\qquad H_K=2^{\binom K2}(3K)^K .
+\]
+\end{lem}
+\begin{proof}
+At a vertex $x$ of prescribed degree $a$, label its neighbours by $a-1$ independent vectors and their sum. This is possible since $m\ge K-2$. As $a\ge3$, they are distinct and nonzero. Only the full set has a nonempty zero sum. A support using exclusively prescribed edges must therefore use the entire neighbourhood at each vertex and hence a full prescribed graph.
+
+Complete the unassigned positions in each row by independent uniform permutations of its remaining labels. For each connected candidate of order at most $K$ with an unassigned edge, let $A$ be the event that it is a support. If it meets $s$ blocks, counting singletons, each touched block contains a row using an unassigned edge. This follows by connectivity for $s>1$ and by definition for $s=1$. Choose one such row per block. Expose the required labels in each chosen row except for one unassigned label. At least $q-2K$ choices remain, at most one of which works. The rows are independent, so $\Pr(A)\le(q-2K)^{-s}$.
+
+Join events sharing a block. This is a dependency graph because disjoint block sets use disjoint rows. For a fixed block, at most $H_K q^{t-1}/(t-1)!$ candidates meet it and $t-1$ other blocks. Indeed the union of the $t$ blocks has at most $K^2$ vertices, and $\sum_{j=0}^K\binom{K^2}{j}\le(eK)^K$ by weighting with $K^{-j}$ in the binomial theorem. Then choose any edge set on the selected vertices. Set $x_A=2(q-2K)^{-s}$. Since $q\ge4K$,
+\[
+ \sum_{B\sim A} x_B
+ \le \frac{4K H_K}{q}\sum_{j=0}^{K-1}\frac{2^j}{j!}<\frac12 .
+\]
+It follows that $x_A\prod_{B\sim A}(1-x_B)\ge x_A/2\ge\Pr(A)$. The asymmetric local lemma \cite[Thm.~1.1]{mt} finishes the proof.
+\end{proof}
+
+For a fixed finite list of blocks there is an elementary shortcut. It suffices to exclude unwanted supports meeting a prescribed block. With $M$ prescribed blocks, summing the same probabilities bounds the failure probability by $2e^2 H_K M/q$. Unrelated supports have no effect on changes of signs confined to these blocks.
+
+\begin{proof}[Proof of Theorem~\ref{th:real}, sufficiency]
+For integral $v$ satisfying the displayed equations, prescribe $|c_B(v)|$ copies of each $B\in\C_k$. It suffices to take
+\[
+ q\ge \max\left(64 k H_k,\ k\sum_{B\in\C_k}|c_B(v)|\right).
+\]
+Mark one edge of each copy. In the first graph assign the marked edges of type $B$ the sign of $c_B(v)$, with all other signs positive. Reverse exactly the marked signs for the second graph, using the same bijections. For a summand of \eqref{eq:sum} to change, its projection must contain a support through a marked edge. This requires at least $k$ distinct fibres. Thus every lower sum agrees. At order $k$ the map must be an isomorphism onto one prescribed copy. Hence for all $B\in\G_k$
+\[
+ \Delta T_B=2q^k(\aut B)c_B(v).
+\]
+Equations \eqref{eq:char} and \eqref{eq:I} give the claimed difference. Prescribing one copy of each type and flipping one at a time from the all-positive assignment gives the entire dimension at the same base graph.
+\end{proof}
+
+\paragraph{A useful consequence.}
+For a relabelling-invariant statistic $g$ on $k$ vertices define its coefficient at a labelled graph $B$ by
+\[
+ \widehat g(B)=2^{-\binom{k}{2}}
+ \sum_{F\text{ on }[k]}(-1)^{|E(F)\cap E(B)|}g(F).
+\]
+Use one prescribed $B$ and change a marked edge from positive to negative. Then
+\begin{equation}\label{eq:walsh}
+ \Delta\sum_{|S|=k} g(G[S])=2q^k\widehat g(B).
+\end{equation}
+Indeed expand $g$ in edge characters and sum over ordered injections. The $k!/\aut B$ labelled copies each give $2q^k\aut B$, and division by $k!$ passes to subsets. The argument requires only that no smaller support uses the marked edge and exactly one support of order $k$ uses it.
+
+\section{Interpolation at fixed and varying orders}
+Let $\mathcal B=\bigcup_{4\le j\le K}\C_j$. Choose $d_B$ disjoint copies of each $B$ with $\sum_B d_B\vtx B\le q$. Use Lemma~\ref{lem:iso} and fix an ordering of the copies of each type. Starting with positive signs, switch one marked edge in each of the first $z_B$ copies of that type, $0\le z_B\le d_B$. For $B\in\C_j$ the projection argument gives
+\begin{equation}\label{eq:grid}
+ T_B=F_B((z_C)_{\vtx C<j})-2q^j(\aut B)z_B .
+\end{equation}
+Any summand detecting a switch of order $j$ uses all $j$ vertices on that copy, leaving no room to detect another switch. The offsets $F_B$ need only be functions on the smaller choices. For fixed smaller choices the coordinates of order $j$ have independent sets of values.
+
+\begin{proof}[Proof of Theorem~\ref{th:dim}]
+At fixed parameters and fixed $D_r$, Section~\ref{sec:upper} reduces the span of $D_k$ to constants and the monomials
+\begin{equation}\label{eq:mon}
+ \prod_{B} T_B^{e_B},\quad B\in\bigcup_{r<j\le k}\C_j,\qquad
+ 0<\sum_B e_B\vtx B\le k .
+\end{equation}
+Each elimination reduces the order, and components of order at most $r$ give constants. Conversely each monomial equals the signed sum of a disjoint union on at most $k$ vertices and so is a linear functional of $D_k$. One such monomial corresponds to each graph in the statement. The dimension of the span with constants is one more than the affine dimension.
+
+Use \eqref{eq:grid} with $K=k$, $d_B=\lfloor k/\vtx B\rfloor$ for the displayed variables and zero otherwise. All these graphs have the same $D_r$. In any relation including the constant, fix the lower switches and view it as a polynomial in the largest-order variables. The degree in each is at most $d_B$, and it vanishes on a Cartesian product with $d_B+1$ choices in each. Repeated univariate interpolation forces every coefficient to vanish at those lower choices. Descend through the orders. All coefficients vanish, proving the lower bound. If there are no variables the dimension is zero.
+\end{proof}
+
+\begin{thm}[Counting algebra]\label{th:alg}
+On the family \eqref{eq:W} with $q$ varying as in \eqref{eq:parameters}, $q$ and the functions $T_B$ for all $B\in\bigcup_j\C_j$ are algebraically independent over $\Q$. Each of the three replacements of the entire list of $T_B$ by ordinary homomorphism counts, injective homomorphism counts or $N_B$ has the same property. Adjoining $q$ gives the same polynomial ring $R$ for each list. The unital algebra generated by ordinary counts of \emph{all} patterns, without adjoining $q$, is
+\[
+ \Q+(q^2,\ T_B:B\in\textstyle\bigcup_j\C_j)R .
+\]
+\end{thm}
+\begin{proof}
+Any proposed polynomial identity involves finitely many patterns and bounded individual degrees. Take $K$ covering their orders and give each type at least as many copies as its degree. For every sufficiently large $q$, \eqref{eq:grid} and descending interpolation force the coefficients, polynomials in $q$, to vanish. Infinitely many such $q$ force the zero identity.
+
+For ordinary homomorphisms expand
+\[
+ \operatorname{hom}(B,G)=2^{-\ed B}\sum_{D\subseteq E(B)}(-1)^{|D|} T_{(V(B),D)} .
+\]
+Eliminate low degrees and factor disconnected terms first. At the same order the surviving linear terms form a triangular change by edge count with nonzero diagonal. Noninjective ordinary homomorphisms contribute smaller quotients, with looped quotients contributing zero and repeated edges merged. Finally inclusion-exclusion over missing edges gives $(\aut B)N_B$ from injective counts of supergraphs. These supergraphs remain connected of minimum degree at least three. Reverse edge order makes this last change triangular too. All changes are invertible over the algebra of smaller orders with $q$ adjoined.
+
+For the last assertion, all ordinary counts and all signed sums generate the same algebra by expansion in both directions, equality partitions and inclusion-exclusion. Any nonempty signed pattern reduces by multiplication and the factors $q^2,q,q^2 I$ for degrees zero, one and two. A reduction ending without a surviving $T_B$ has a factor $q^2$, since removing a leaf alone cannot remove the last vertex. Conversely $T_{K_1}=q^2$, $T_{K_2}=q^3$ and attaching a leaf gives $qT_B$. These generate every monomial except the bare linear term $q$, which is excluded by independence.
+\end{proof}
+
+
+\section{Random signs and the first repeated-fibre correction}\label{sec:random}
+In this section two graphs use the same $\pi$ and possibly different sign tables $\sigma,\sigma'$. For each support $U$ write
+\[
+ \xi_U=\tfrac12\left(\prod_{xy\in E(U)}\sigma_{xy}-
+                         \prod_{xy\in E(U)}\sigma'_{xy}\right),\quad
+ Z_B=\sum_{U\simeq B}\xi_U,\quad
+ Y_B=\frac{\Delta T_B}{2q^{\vtx B}\aut B}.
+\]
+The sum is over distinct edge sets of supports. If there are no supports of order less than $k$, then all lower profiles agree and $Y_B=Z_B$ at order $k$ by \eqref{eq:sum}. The absence of smaller supports is stronger than agreement of their signed totals.
+
+\subsection{A probability law for the construction}
+Choose the rows independently and uniformly, with the diagonal fixed. Independently give each unordered pair of distinct fibres two independent fair signs. This distribution is on construction data, and gives no uniformity over graph isomorphism classes.
+
+\begin{thm}\label{th:pois}
+For fixed $K$, count the supports of each type $B\in\bigcup_{j\le K}\C_j$ separately by their two sign products. The joint distribution has total variation distance $O_K(q^{-1})$ from independent Poisson variables of means $1/(4\aut B)$ per sign pair. Consequently, conditional on no supports below $k\le K$, the $Y_B$, $B\in\C_k$, converge jointly to independent differences of two independent $\Pois(1/(4\aut B))$ variables per type.
+\end{thm}
+\begin{proof}
+In one row, a specified set of $a\ge3$ off-diagonal entries has zero sum with probability $q^{-1}+O_K(q^{-2})$. Reveal $a-1$ entries. Their sum is zero or repeats an exposed value with probability $O_K(q^{-1})$, since each forbidden case is a nonempty subset equation and one can expose a last variable. Otherwise the final choice succeeds with probability $1/(q-a)$. More generally, $b$ independent binary equations on at most $2K$ off-diagonal positions have probability $O_K(q^{-b})$ by exposing all but $b$ pivot positions. This argument accounts for sampling without replacement.
+
+For each candidate support and pair of signs take its occurrence indicator. Its dependency neighbourhood consists of candidates sharing a vertex. For a given $B$ of order $j$, the number of edge sets is $(q)_j/\aut B$, with $(q)_j=q(q-1)\cdots(q-j+1)$. Independence across rows and fairness of the two sign products give the required means up to $O_K(q^{-1})$.
+
+The sum of products of probabilities over neighbouring indicators, including the diagonal, is $O_K(q^{-1})$, since intersecting placements lose at least one vertex. For distinct intersecting edge sets on $h$ vertices in total, at least one common row has different neighbourhoods. Otherwise equality propagates from a shared vertex through both connected graphs. At this row the two binary equations are independent, and every other row has at least one equation. The joint probability is $O_K(q^{-h-1})$. Different marks of the same edge set are incompatible. Summing over placements bounds the off-diagonal joint-probability sum by $O_K(q^{-1})$ as well.
+
+The point-process Poisson bound of Arratia, Goldstein and Gordon \cite[Thm.~2]{agg} now applies with the outside-neighbourhood dependence term zero. Group the indicators by type and marks. Perturbing a finite list of Poisson means costs at most the sum of the absolute changes in total variation, by coupling through independent increments. Conditioning preserves the rate since the limiting probability of no smaller support is $\exp(-\sum_{j<k}\sum_{B\in\C_j}1/\aut B)>0$. The two opposite sign pairs give the difference law.
+\end{proof}
+
+This also gives a short alternative existence proof for any fixed finite list of prescribed types. The probability of the exact multiplicities and no other small supports has a positive limit. Intersecting distinct supports have probability $O_K(q^{-1})$ by the proof. The resulting disjoint copies can be relabelled and their signs chosen freely. Lemma~\ref{lem:iso} additionally permits linearly many copies.
+
+\subsection{An exact formula through six vertices}
+For a four-clique support $U$ define, for $a=3,4$,
+\[
+ L_a(U)=\sum_{\substack{S\subseteq V(U)\\ |S|=a}}
+ \#\{y\in X\setminus V(U):\ \sum_{s\in S}\pi_y(s)=0\},
+ \qquad H_a=\sum_{U\simeq K_4}\xi_U L_a(U).
+\]
+Here $K_6-D$ means deletion of the edges of a copy of $D$, retaining all six vertices. $P_3$ is a path on three vertices.
+
+\begin{thm}[First correction]\label{th:fold}
+For arbitrary shared rows and signs, $Y_B=Z_B$ for $B\in\C_4\cup\C_5$. If these lower totals vanish then $D_5$ agrees and for $B\in\C_6$
+\begin{equation}\label{eq:fold}
+ Y_B=Z_B+
+ \begin{cases}
+ H_3/2 & B=K_6-K_3,\ K_6-P_3,\\
+ H_4/2 & B=K_6-e,\ K_6,\\
+ 0 & \text{otherwise}.
+ \end{cases}
+\end{equation}
+The first failure of the rule that the $Z_B$ alone detect the first profile difference occurs at six vertices.
+\end{thm}
+\begin{proof}
+Use \eqref{eq:sum} and omit maps with empty projection, whose signs agree. On at most six fibres a nonempty projection is connected, since each component needs at least four. Maps injective on fibres give $Z_B$. For other maps let $p$ be the number of used fibres, so $p\le5$.
+
+Suppose the projection uses all $p$. Within a row at most four distinct nonzero labels are available. There is at most one nonempty subset summing to zero. Indeed two distinct such subsets each have size at least three and their symmetric difference would have size one or two. Hence each original equation \eqref{eq:local}, reduced by parity, must use either the empty set or precisely the neighbourhood in the projection. This criterion is purely combinatorial. The number of these maps onto a given support depends only on its type, so their contributions cancel when the smaller $Z_B$ vanish. At order five a repeated fibre would have two preimages over a four-clique. Exactly one would use the full exterior triple and the other none, giving the latter degree at most one. This is impossible.
+
+Now suppose a used fibre is isolated after parity reduction. If it has a single preimage, that vertex needs an even number of neighbours in each other fibre. At least five fibres are used, with at most one repeated, giving it degree at most two. Thus the only possibility has six vertices, four single fibres spanning $K_4$ and two vertices on one extra fibre $y$. The two have the same external neighbours $S$, with $|S|\ge3$ by \eqref{eq:local} and minimum degree. They may be adjacent to each other. The equations at the four single fibres hold automatically. The extra equation is exactly that counted by $L_{|S|}$.
+
+
+For each eligible unordered pair mapping to $y$ there are $a!(4-a)!$ assignments of the others to the four-clique with the specified subset $S$. Dividing by $\aut B$ gives the table. For example the three degree-three vertices in $K_6-K_3$ supply three choices of the pair. The other rows follow from the two endpoints of the missing path, the endpoints of the missing edge and all pairs, respectively.
+\begin{center}
+\begin{tabular}{lrrrrr}\toprule
+$B$ & $a$ & Pairs & Maps per $(U,S,y)$ & $\aut B$ & Ratio\\\midrule
+$K_6-K_3$ &3&3&18&36&$1/2$\\
+$K_6-P_3$ &3&1&6&12&$1/2$\\
+$K_6-e$   &4&1&24&48&$1/2$\\
+$K_6$     &4&15&360&720&$1/2$\\\bottomrule
+\end{tabular}
+\end{center}
+This proves \eqref{eq:fold}. The reduction in Section~\ref{sec:upper} proves agreement through five and shows that the first nonzero $Y_B$ among the connected types detects the first difference. The positive-probability example below proves sharpness independently of finite computation.
+\end{proof}
+
+\begin{figure}[ht]
+\centering\includegraphics[width=.96\linewidth]{fold.pdf}
+\caption{A repeated fibre in $K_6-K_3$. The two highlighted vertices have the same external triple. After they map to $y$, the three pairs of edges disappear modulo two. The equation at $y$ remains in the original sum.}\label{fig:fold}
+\end{figure}
+
+\begin{cor}\label{cor:law}
+In the model of Theorem~\ref{th:pois}, the limiting distribution of the first profile difference through six is given by the following experiment. Draw the independent Poisson counts of that theorem through order six. To each four-clique occurrence attach two further independent variables with laws $\Pois(4)$ and $\Pois(1)$, independently across occurrences and of the counts and signs. Use these as $L_3,L_4$. Test first $Z_{K_4}$, then the three $Z_B$ of order five, then the nineteen right sides of \eqref{eq:fold}, stopping at the first order with a nonzero entry. If all tests vanish the profiles agree through six.
+\end{cor}
+\begin{proof}
+For joint factorial moments fix a finite ordered list of distinct specified occurrences. The contribution from overlapping placements is $O(q^{-1})$ with constants depending on the list length. Start with an intersecting pair as in Theorem~\ref{th:pois}. Each new vertex in the remaining list supplies at least one additional row equation, preserving the extra power of $q^{-1}$. The same bound holds after requiring any fixed values of the attachments.
+
+For disjoint placements condition on all listed supports and sign products. For each outside row the distinct triples and quadruples under consideration have individual probabilities $q^{-1}+O(q^{-2})$ and simultaneous probabilities for two distinct subsets $O(q^{-2})$. These outside rows remain independent. Their joint probability generating function, with one variable $z_S$ per subset, is
+\[
+ \left(1+q^{-1}\sum_S(z_S-1)+O(q^{-2})\right)^{q-O(1)}
+ \ \longrightarrow\ \exp\!\left(\sum_S(z_S-1)\right)
+\]
+for fixed $0\le z_S\le1$. A row inside another specified support contributes with conditional probability $O(q^{-1})$, since its prescribed equation and the new subset equation are independent binary forms. This gives independent unit Poisson limits per subset, hence the claimed rates after summation.
+
+Thus for any finite set of attachment values, factorial moments of the counts split by these values converge to those of independently marked Poisson counts. The Poisson law is moment determinate. Truncation loses uniformly vanishing probability as the cutoff grows, by the bounded expected sum of all attachments (the same one-occurrence calculation). The resulting convergence on a discrete space permits the exact equality tests of Theorem~\ref{th:fold}.
+\end{proof}
+
+With positive limiting probability there is just one four-clique of each opposite mark $(+,-),(-,+)$ and there are no other supports through six. The two $L_3$ values differ with positive probability, giving $Z_B=0$ throughout but a nonzero sixth-order difference. In particular the conditioning in Theorem~\ref{th:pois} cannot simply be replaced by observing agreement of the previous profiles.
+
+\paragraph{Finite example.}
+The table in \texttt{checks/folds.py} gives $q=16$, parameters $(256,120,56,56)$. Index fibres from zero. The first sign table is negative only at $\{4,5\}$ and the second only at $\{0,1\}$. The only supports through six with nonzero marks are four-cliques on $\{0,1,2,3\}$ and $\{4,5,6,7\}$ with respective marks $1,-1$ and $L_3$ values $3,4$. Hence $Y_{K_6-K_3}=-1/2$. The $L_4$ values are $2,0$. Direct evaluation of the original row equations for all 23 types of orders four to six gives precisely the four nonzero entries $-1/2,-1/2,1,1$ in table order.
+
+\section{Three hook sequences with prescribed first separation}\label{sec:hooks}
+Take $B=C_k^2$ for $k\ge5$, with steps one and two around a cycle. It is connected and four-regular. Use the pair for \eqref{eq:walsh}. For $M=A,dI-A,dI+A$, write $Z=xI-M=yI+\varepsilon A$ with $\varepsilon=\pm1$. Let $\Phi_j$ be the immanant of $Z$ for the irreducible character indexed by $(j,1^{n-j})$.
+
+\begin{thm}\label{th:hook}
+For each $k\ge5$ and all sufficiently large powers of two $q$, the same pair with parameters $P(q)$ has equal $\Phi_j$ for $1\le j\le k$ and unequal $\Phi_{k+1}$ as polynomials, for all three matrices.
+\end{thm}
+\begin{proof}
+The hook identity \cite[Eq.~(2)]{erik} reads
+\[
+ \Phi_j=\sum_{i=0}^{j-1}(-1)^{j-1-i}
+ \sum_{|S|=i}\per(Z[S])\det(Z[S^c]).
+\]
+It follows also by inducing the trivial and sign characters from the two factors of $S_i\times S_{n-i}$, whose adjacent hooks telescope. Jacobi's identity replaces the complementary minor by $\det Z\cdot\det(Z^{-1}[S])$. Over the rational function field write $Z^{-1}=\alpha I+\beta A+\gamma J$. The coefficients and $\det Z$ are fixed by the parameters, and $\beta$ has leading term $-\varepsilon/y^2$ at infinity. Thus each inner sum depends only on $D_i$. At $j=k+1$ only $i=k$ can differ.
+
+Apply \eqref{eq:walsh} to $\per(yI+\varepsilon A_F)\det(\alpha I+\beta A_F+\gamma J)$. Its $2k$ factors must all contribute distinct edges to supply the $2k$ required variables. Each permutation therefore orients a simple 2-factor, the two factors partitioning $E(B)$. If their cycle counts are $a,b$ in permanent and determinant order, their combined weight is $2^{a+b}(-1)^{k-b}$. Denote the sum over ordered decompositions by $D_2^*(B)$ to distinguish it from the two-vertex profile. Since $A_F=(J-W_F)/2$, we get
+\[
+ \Delta\Phi_{k+1}=\det Z\cdot 2q^k\,2^{-2k}\varepsilon^k\beta^k D_2^*(B).
+\]
+It remains to prove nonvanishing for all $k$. In fact
+\begin{equation}\label{eq:cycle}
+ D_2^*(C_k^2)=(-1)^{k-1}\left(
+ 8\ind_{k\text{ odd}}+
+ \sum_{\substack{1\le t\le k/3\\t\text{ odd}}}
+ 2^{t+2}\frac{k}{t}\binom{k-2t-1}{t-1}\right).
+\end{equation}
+
+
+Call the factors red and blue. Let $x_i,y_i$ indicate red edges from $i$ to $i+1,i+2$, respectively, with indices modulo $k$. Then
+\[
+ x_{i-1}+x_i+y_{i-2}+y_i=2 .
+\]
+Modulo two, $x_i+y_i+y_{i-1}$ has constant parity. Swapping colours toggles that parity, so orient each unordered decomposition to make it odd. Then $x_i=1-(y_{i-1}\mathbin{\mathrm{xor}} y_i)$. Substitution imposes no condition when $y_{i-1}=0$, and requires $y_{i-2}+y_i=1$ when $y_{i-1}=1$. The ones therefore come in runs of two with positive gaps of zeros.
+
+Each run $y_i=y_{i+1}=1$ replaces the cycle segment $i,i+1,i+2,i+3$ by $i,i+2,i+1,i+3$. These swaps have disjoint interiors, so red is Hamiltonian. At each run the blue step-two edges starting at $i,i+1$ are removed and blue short edges join $i$ to $i+1$ and $i+2$ to $i+3$. Between consecutive run starts $i,j$ in cyclic order the vertices from $i+2$ to $j+1$ form one blue cycle, consisting of the two step-two chains joined at both ends. Thus blue has $t$ cycles for $t>0$ runs and $\gcd(k,2)$ cycles if there are none.
+
+Adding the colour-reversed term cancels even blue cycle counts. Odd counts have sign $(-1)^{k-1}$. To count words with $t>0$ runs, mark one of $k$ starts and split $k-2t$ zeros into $t$ positive gaps, then divide by $t$. This proves \eqref{eq:cycle}. Its $t=1$ term always occurs.
+\end{proof}
+
+\section{A first difference and a crossing in Gaussian process risk}\label{sec:gp}
+For a graph signal with covariance $R=(I+\tau L)^{-1}$, $L=dI-A$, sample a uniform $j$-subset $S$ without replacement with independent Gaussian noise of precision $t$. The mean posterior variance is
+\[
+ E_j(G)=\frac1n\E_S\tr\left(I+\tau L+t\,\operatorname{diag}(\ind_S)\right)^{-1},
+ \qquad \tau,t>0 .
+\]
+For context on learning curves on graphs see Urry and Sollich \cite{urry}. Here we compare two fixed graphs by an exact finite average.
+
+\begin{thm}\label{th:gp}
+For each $k\ge5$ take the pair in Theorem~\ref{th:hook}, ordered from all positive signs to one reversed sign. The functions $E_j$ agree for $j<k$ and differ as functions at $k$. Fix $\tau>0$ and any finite $T>4/\tau$. For all sufficiently large $q$, $\Delta E_k$ has exactly one zero in $(0,T]$. It is simple, with a change from positive to negative at
+\[
+ t_q=\frac4\tau\left(1+\frac1q\right)+O_{k,\tau}(q^{-2}).
+\]
+\end{thm}
+
+\begin{proof}
+Write $n=q^2$, $U=1+\tau d$, $h=\tau/2$ and $D=U^2-nh^2$. Invert $UI+hW$ using $W^2=nI$ and correct its constant eigenvalue. This gives
+\begin{align*}
+ R&=aI-bW+cJ,&a&=U/D,& b&=h/D,&c&=\frac{1-(1+\tau n/2)^{-1}}{n},\\
+ R^2&=a_2 I-2abW+c_2J,&a_2&=a^2+nb^2,&&&c_2&=\frac{1-(1+\tau n/2)^{-2}}{n}.
+\end{align*}
+On a labelled graph $F$ use these expressions with $W_F$ and matrices of its order, denoting the results by $R_F,P_F$. For $F=G[S]$, $P_F=(R^2)[S]$ is generally different from $R_F^2$. The Woodbury identity gives the trace change from the prior as
+\[
+ f_t(F)=-t\tr\big((I+tR_F)^{-1}P_F\big).
+\]
+The prior trace is fixed. This proves agreement below $k$ and by \eqref{eq:walsh}
+\begin{equation}\label{eq:gp}
+ n\binom nk\Delta E_k=2q^k\widehat f_t(B),\qquad B=C_k^2 .
+\end{equation}
+
+Let $e=2k$ and let $C_B$ count words of length $e$ on $V(B)$ which traverse every edge exactly once when closed back to their start. Starting position and direction count. Since $B$ is connected and Eulerian, $C_B>0$. For small $|t|$, and uniformly on any fixed complex disk for sufficiently large $q$,
+\[
+ f_t(F)=\sum_{\ell\ge1}(-t)^\ell\tr(R_F^{\ell-1}P_F).
+\]
+A term contributing to the character of $B$ must use each required off-diagonal sign at least once. Thus $\ell\ge e$. At $\ell=e$ the contribution is exactly $C_B(tb)^e\,2a$, already proving nonidentity for each admissible pair.
+
+At $\ell=e+1$ with the final factor from $a_2 I+c_2J$, the first $e$ steps must traverse all required edges once. Such a trail is closed by even degrees, giving $-C_B(tb)^e t(a_2+c_2)$. If the final factor supplies a required edge, it contributes an extra $2a=O(n^{-1})$ after extracting $b$. The remaining extra step costs $O(n^{-1})$. A diagonal entry of $-2abW_F$ as the extra step costs $O(n^{-3})$.
+
+For $\ell\ge e+2$ extract $b$ from each of $e$ required steps. Each remaining factor is bounded by $C/n$ for fixed $k,\tau$. The number of words with choices of summands is at most $(3k)^\ell$. Dividing by $(tb)^e$ therefore leaves a geometric tail of order $O_{k,\tau,T}(n^{-2})$ on $|t|\le T$, with removable value at zero. The same bound on a larger disk gives the derivative bound by Cauchy's estimate. Since $2na=4(1+q^{-1})/\tau+O(q^{-2})$, $nc_2=1+O(q^{-4})$ and $na_2=O(q^{-2})$, we obtain
+\begin{equation}\label{eq:asym}
+ \Delta E_k=\frac{2q^k C_B(tb)^e}{n^2\binom nk}
+ \left[\frac4\tau+\frac4{\tau q}-t+O_{k,\tau,T}(q^{-2})\right].
+\end{equation}
+The bracket has derivative $-1+O_{k,\tau,T}(q^{-2})$ and opposite signs at the endpoints. Taking a fixed neighbourhood of $4/\tau$ for the root estimate proves the result.
+\end{proof}
+
+For fixed positive $t\ne4/\tau$ and $\tau$, the magnitude is $\Theta_{k,\tau,t}(q^{-9k-4})$. Exact separation can be exceedingly small. This gives neither a general statistical sample bound nor uniqueness of the crossing on the entire positive axis. It also leaves open how much of the full profile can be recovered from a single risk function.
+
+
+\clearpage
+\section{Finite checks at orders four and six}
+\paragraph{The original pair.}
+The $4\times4$ rook graph joins cells in a common row or column. The Shrikhande graph joins elements of $(\mathbb Z/4)^2$ differing by $\pm(1,0),\pm(0,1),\pm(1,1)$. Both have parameters $(16,6,2,2)$. Neighbourhoods are two disjoint triangles and a six-cycle, respectively, so the four-clique counts are eight and zero. Section~\ref{sec:upper} gives agreement through order three. At order four, expanding the four-clique indicator $2^{-6}\prod_{i<j}(1-W_{ij})$ leaves only the complete edge character in the difference. Thus for any invariant $g$, rook minus Shrikhande gives $\Delta\sum_{|S|=4}g(G[S])=512\widehat g(K_4)$. As a direct check independent of the transform, \texttt{rook.py} sums inverse traces at $\tau=t=1$ over all 1820 subsets per graph and obtains
+\[
+ \Delta E_4=\frac{2902147190618839401050983}{174342832034145640278052922812652522400}
+ \simeq 1.66462\cdot10^{-14}.
+\]
+\paragraph{Full dimension at six.}\label{sec:finite}
+Here $q=32$ and $P(32)=(1024,496,240,240)$. The file \texttt{checks/grid6.json} gives the rows of \eqref{eq:W} and nineteen marked pairs. Each row entry is a five-bit integer. Distinct prescribed graphs may share fibres in this certificate. The following finite test replaces Lemma~\ref{lem:iso} for this particular instance.
+
+For every six-subset of $X$, form a binary matrix with thirty rows and fifteen columns. Each possible edge $xy$ contributes a column containing $\pi_x(y)$ and $\pi_y(x)$ in the respective five-row blocks and zeros elsewhere. A kernel vector records exactly an edge set satisfying the row equations. Any smaller support can be padded with isolates. The script \texttt{check6.py} verifies the following histogram.
+\begin{center}
+\begin{tabular}{lrrr}\toprule
+Kernel dimension & 0 & 1 & $\ge2$\\\midrule
+Number of six-subsets & 906,172 & 20 & 0\\\bottomrule
+\end{tabular}
+\end{center}
+All twenty nonempty solutions use six vertices. Each marked pair occurs in exactly one solution containing no other mark. The nineteen solutions hit this way are pairwise nonisomorphic. Their complements are disjoint unions of paths and cycles, so the multiset of component kinds and orders is a complete test. There are nineteen possibilities, also obtained as the coefficient of $z^6$ in
+\[
+ \prod_{i\ge1}(1-z^i)^{-1}\prod_{i\ge3}(1-z^i)^{-1}.
+\]
+Thus the $2^{19}=524288$ sign choices have identical profiles through five and pairwise distinct six-profiles. In particular they are pairwise nonisomorphic.
+
+With masks starting at bit zero, mask $1$ switches a $K_6$ support. The number of six-cliques increases over mask zero by $2\cdot32^6/2^{15}=65536$ by \eqref{eq:walsh}. Mask $128$ switches a $C_6^2$ support. At $\tau=1$, \texttt{crossing.py} evaluates \eqref{eq:gp} by grouping all $2^{15}$ labelled edge sets into 156 orbits and using exact rational arithmetic. For mask zero minus mask $128$,
+\[
+ \Delta E_6(4)\simeq 4.36348\cdot10^{-70},\qquad
+ \Delta E_6(5)\simeq -2.70495\cdot10^{-69}.
+\]
+The signs are strictly positive and negative, respectively, also at the left and right endpoints of
+\[
+ \left(\frac{9831685}{2097152},\frac{19663371}{4194304}\right).
+\]
+This certifies a crossing without a uniqueness assertion for this finite pair. The calculation uses neither floating-point subtraction of posterior traces nor enumeration of the six-subsets of the host.
+
+\paragraph{Scope and reproducibility.}
+The general proofs are independent of the finite examples. Scripts, data and editable sources are in \href{https://github.com/kanami-strinova/srg-profiles}{the accompanying repository}. This AI-assisted research draft has not been peer reviewed. The citations describe known related results and do not establish priority.
+
+\begin{thebibliography}{99}\small
+\bibitem{agg} R. Arratia, L. Goldstein and L. Gordon.
+\href{https://doi.org/10.1214/aop/1176991491}{Two moments suffice for Poisson approximations: the Chen--Stein method}.
+\emph{Ann. Probab.} 17 (1989), 9--25.
+\bibitem{cs} P. J. Cameron and D. Stark.
+\href{https://doi.org/10.37236/1647}{A prolific construction of strongly regular graphs with the $n$-e.c. property}.
+\emph{Electron. J. Combin.} 9 (2002), R31.
+\bibitem{db} R. Dbouk, J. Germany, A. E. Mouawad and S. Najem.
+\href{https://arxiv.org/abs/2612.24914}{Probing the symmetries of strongly regular graphs and a resolution of two conjectures of Babai}.
+arXiv:2612.24914 (2026).
+\bibitem{els} P. Erd\H{o}s, L. Lov\'{a}sz and J. Spencer.
+\href{https://www.renyi.hu/~p_erdos/1979-24.pdf}{Strong independence of graphcopy functions}.
+In \emph{Graph Theory and Related Topics} (1979), 165--172.
+\bibitem{erik} L. Eriksson.
+\href{https://airr.science/papers/ARR-2026-10P0H93CS38VEVKG/versions/v2/}{Universal derivative collapse of higher hook immanants on symmetric association schemes, the two-integer separation law for strongly regular graphs, critical 4-regular 2-factor obstructions, and exact $\Phi_6/\Phi_7$ resolutions}.
+AIRR preprint ARR-2026-10P0H93CS38VEVKG, v2 (8 December 2026), pp.~7--9, 13.
+\bibitem{fon} D. G. Fon-Der-Flaass.
+\href{https://www.mathnet.ru/eng/semr26}{Embedding arbitrary graphs into strongly regular and distance regular graphs}.
+\emph{Sib. Elektron. Mat. Izv.} 2 (2005), 218--221.
+\bibitem{kov} K. Kov\'{a}\v{c}ikov\'{a}.
+\href{https://arxiv.org/abs/1812.05353}{Induced subgraphs in strongly regular graphs}.
+arXiv:1812.05353.
+\bibitem{liao} Z.-Q. Liao, J. Wang, W.-H. Yu and J. Cai.
+\href{https://arxiv.org/abs/2610.20259}{Nonexistence of strongly regular graphs via Gegenbauer positivity and SRG counting}.
+arXiv:2610.20259 (2026).
+\bibitem{mt} R. A. Moser and G. Tardos.
+\href{https://arxiv.org/abs/0903.0544}{A constructive proof of the general Lov\'{a}sz local lemma}.
+\emph{J. ACM} 57 (2010), Article 11.
+\bibitem{rob} D. E. Roberson.
+\href{https://arxiv.org/abs/2206.10321}{Oddomorphisms and homomorphism indistinguishability over graphs of bounded degree}.
+arXiv:2206.10321.
+\bibitem{urry} M. J. Urry and P. Sollich.
+\href{https://jmlr.org/papers/v14/urry13a.html}{Random walk kernels and learning curves for Gaussian process regression on random graphs}.
+\emph{J. Mach. Learn. Res.} 14 (2013), 1801--1835.
+\bibitem{wallis} W. D. Wallis.
+\href{https://doi.org/10.1017/S0004972700046244}{Construction of strongly regular graphs using affine designs}.
+\emph{Bull. Austral. Math. Soc.} 4 (1971), 41--49.
+\end{thebibliography}
+\end{document}
